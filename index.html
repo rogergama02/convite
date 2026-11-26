@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Um Convite Pra Você</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Gloock&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}
+/* layout: uma etapa por vez, centralizada, sob um céu de domingo à noite */
+:root{--noite:#1d1638;--ameixa:#4a2b5e;--rosa:#ffabc4;--luar:#ffe9b8;--creme:#fff6f0;--tinta:#35214a;
+--titulo:"Gloock",Georgia,serif;--corpo:"DM Sans",system-ui,sans-serif;--mao:"Caveat",cursive;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--noite) linear-gradient(180deg,#15102b 0%,var(--noite) 40%,var(--ameixa) 80%,#8a4a72 100%) fixed;color:var(--creme);font:16px/1.55 var(--corpo);overflow-x:hidden}
+#ceu{position:fixed;inset:0;pointer-events:none}
+#ceu i{position:absolute;border-radius:50%;background:var(--luar);animation:pisca 3s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.15}}
+.lua{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));right:26px;width:54px;height:54px;border-radius:50%;box-shadow:-14px 8px 0 0 var(--luar);transform:translate(8px,-6px);filter:drop-shadow(0 0 14px #ffe9b877);pointer-events:none}
+main{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding-block:88px 40px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;animation:entra .7s ease both}
+@keyframes entra{from{transform:translateY(18px);opacity:0}}
+h1,h2{font-family:var(--titulo);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.3rem}h2{font-size:1.8rem}
+p{margin:0;max-width:34ch}
+.mao{font-family:var(--mao);font-size:1.5rem;color:var(--rosa);min-height:1.5em}
+button,.btn{font:700 1rem var(--corpo);border:0;border-radius:99px;padding:14px 26px;background:var(--rosa);color:var(--tinta);cursor:pointer;text-decoration:none;box-shadow:0 8px 24px #0004;transition:transform .2s}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--luar);outline-offset:3px}
+.leve{background:transparent;color:var(--creme);border:1.5px solid #fff6f066;box-shadow:none}
+.opcoes{display:flex;flex-direction:column;gap:12px;width:100%}
+.opcoes button{background:#fff6f014;color:var(--creme);border:1.5px solid #ffabc466;backdrop-filter:blur(6px)}
+.envelope{position:relative;width:240px;height:160px;background:var(--creme);border-radius:10px;padding:0;overflow:hidden;animation:flutua 3.5s ease-in-out infinite}
+.envelope::before,.envelope::after{content:"";position:absolute;inset:0}
+.envelope::before{background:#f6d9de;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.envelope::after{background:#fbe6e6;clip-path:polygon(0 0,100% 0,50% 62%);filter:brightness(.97)}
+.envelope svg{position:absolute;left:50%;top:62%;width:52px;transform:translate(-50%,-50%);z-index:1;fill:#d9527c}
+@keyframes flutua{50%{translate:0 -10px}}
+#campo{position:relative;width:100%;height:340px;border-radius:28px;border:1.5px dashed #ffabc466;background:#fff6f00a;overflow:hidden}
+#campo button{position:absolute;width:64px;height:64px;padding:8px;background:none;box-shadow:none;transition:left .75s ease,top .75s ease}
+#campo svg{width:100%;fill:var(--rosa);filter:drop-shadow(0 0 10px #ffabc4aa);pointer-events:none}
+.raspa{position:relative;width:100%;max-width:320px;height:180px;border-radius:22px;overflow:hidden;background:var(--creme);color:var(--tinta);display:grid;place-items:center;padding:20px}
+.raspa p{font-family:var(--titulo);font-size:1.35rem}
+.raspa canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.escolha{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;align-items:center;min-height:130px;width:100%}
+#nao{position:relative;transition:transform .25s ease}
+.bilhete{width:100%;background:var(--creme);color:var(--tinta);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px #0006;rotate:-1.5deg}
+.bilhete>div{padding:22px}
+.bilhete dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;text-align:left}
+.bilhete dt{color:#8d5a7c}.bilhete dd{margin:0;font-weight:700;text-align:right}
+.picote{border-top:2px dashed #35214a44;position:relative}
+.picote::before,.picote::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#4a2b5e}
+.picote::before{left:-12px}.picote::after{right:-12px}
+.chuva{position:fixed;top:-30px;width:20px;fill:var(--rosa);pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ceu" aria-hidden="true"></div><div class="lua" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cor" viewBox="0 0 32 29"><path d="M16 29C6 21 0 15.500 0 8.500C0 3.500 3.800 0 8.500 0C11.700 0 14.500 1.800 16 4.500C17.500 1.800 20.300 0 23.500 0C28.200 0 32 3.500 32 8.500C32 15.500 26 21 16 29Z"/></symbol></svg>
+<main>
+<section data-e="0">
+  <p class="mao">psiu, é pra você</p>
+  <h1>Chegou uma cartinha</h1>
+  <button class="envelope" data-ir="1" aria-label="Abrir a cartinha"><svg><use href="#cor"/></svg></button>
+  <p>Toque no envelope para abrir.</p>
+</section>
+
+<section data-e="1" hidden>
+  <p class="mao">etapa 1 de 3</p>
+  <h2 id="perg">Verificação de segurança: quem é a mais linda desse mundo?</h2>
+  <div class="opcoes" id="resps"></div>
+  <p class="mao" id="fala" aria-live="polite"></p>
+</section>
+
+<section data-e="2" hidden>
+  <p class="mao">etapa 2 de 3</p>
+  <h2>Pegue 5 corações</h2>
+  <p id="placar" aria-live="polite">0 de 5. Eles são meio tímidos.</p>
+  <div id="campo"></div>
+</section>
+
+<section data-e="3" hidden>
+  <p class="mao">etapa 3 de 3</p>
+  <h2>Raspe para descobrir o segredo</h2>
+  <div class="raspa"><p>Eu tenho um pedido muito importante pra te fazer</p><canvas id="tela"></canvas></div>
+  <button class="leve" id="revelar">Revelar sem raspar</button>
+  <button id="seguir" data-ir="4" hidden>Quero saber qual é</button>
+</section>
+
+<section data-e="4" hidden>
+  <p class="mao">agora é oficial</p>
+  <h1>Quer sair comigo domingo à noite?</h1>
+  <p>Dia 29/11, depois do culto. Eu cuido do resto.</p>
+  <div class="escolha"><button id="sim">Sim, quero!</button><button id="nao" class="leve">Não</button></div>
+  <p class="mao" id="provoca" aria-live="polite"></p>
+</section>
+
+<section data-e="5" hidden>
+  <p class="mao">eu sabia (torci muito)</p>
+  <h2>O que vai ser no nosso encontro?</h2>
+  <div class="opcoes" id="planos"></div>
+</section>
+
+<section data-e="6" hidden>
+  <h2>Encontro marcado!</h2>
+  <div class="bilhete">
+    <div><p class="mao" style="color:#c43f6c">vale um encontro</p></div>
+    <div class="picote"></div>
+    <div><dl>
+      <dt>Quando</dt><dd>Domingo, 29/11</dd>
+      <dt>Que horas</dt><dd>Depois do culto</dd>
+      <dt>O plano</dt><dd id="plano"></dd>
+      <dt>Companhia</dt><dd>A melhor: nós dois</dd>
+    </dl></div>
+  </div>
+  <p>Só falta me avisar. Manda sua resposta:</p>
+  <a class="btn" id="zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+  <button class="leve" id="copiar">Copiar resposta</button>
+  <p id="msg" style="user-select:all;font-size:.9rem;opacity:.85"></p>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+for(let i=0;i<70;i++){const s=document.createElement('i'),t=Math.random()*2.5+1;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*80}%;width:${t}px;height:${t}px;animation-delay:${Math.random()*3}s`;$('#ceu').append(s)}
+let atual=0,timer;
+function ir(n){atual=n;document.querySelectorAll('section').forEach(s=>s.hidden=s.dataset.e!=n);scrollTo(0,0);clearInterval(timer);if(n==2)jogo();if(n==3)raspadinha()}
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(+b.dataset.ir));
+function botoes(alvo,lista,fn){alvo.replaceChildren(...lista.map(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>fn(t);return b}))}
+
+const quiz=[
+ {p:'Verificação de segurança: quem é a mais linda desse mundo?',r:['Eu','Eu mesma','Obviamente eu'],f:'Resposta certa. Identidade confirmada.'},
+ {p:'E quem anda pensando em você o dia todo?',r:['Você','Você, com certeza','Um certo alguém (você)'],f:'Acertou. Tá na cara, né?'}];
+let q=0,travado=false;
+function pergunta(){$('#perg').textContent=quiz[q].p;$('#fala').textContent='';botoes($('#resps'),quiz[q].r,()=>{if(travado)return;travado=true;$('#fala').textContent=quiz[q].f;setTimeout(()=>{travado=false;if(++q<quiz.length)pergunta();else ir(2)},1500)})}
+pergunta();
+
+function jogo(){
+ const campo=$('#campo');let n=0;campo.innerHTML='<button aria-label="Pegar coração"><svg viewBox="0 0 32 29"><use href="#cor"/></svg></button>';
+ const c=campo.firstChild;
+ const mover=()=>{c.style.left=Math.random()*(campo.clientWidth-70)+'px';c.style.top=Math.random()*(campo.clientHeight-70)+'px'};
+ mover();timer=setInterval(mover,1300);
+ c.onclick=()=>{n++;$('#placar').textContent=n+' de 5. '+['','Boa!','Mandou bem.','Já roubou o meu.','Falta só um!','Todos seus.'][n];
+  if(n>=5){clearInterval(timer);c.disabled=true;setTimeout(()=>ir(3),1100)}else{mover();clearInterval(timer);timer=setInterval(mover,1300)}}
+}
+
+function raspadinha(){
+ const cv=$('#tela'),x=cv.getContext('2d');cv.width=cv.clientWidth;cv.height=cv.clientHeight;
+ const g=x.createLinearGradient(0,0,cv.width,cv.height);g.addColorStop(0,'#ffabc4');g.addColorStop(.5,'#ffe9b8');g.addColorStop(1,'#c79be0');
+ x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#35214a';x.font='700 30px Caveat, cursive';x.textAlign='center';x.fillText('raspe aqui com o dedo',cv.width/2,cv.height/2+8);
+ let ativo=false,ult;
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ const risca=p=>{x.globalCompositeOperation='destination-out';x.lineWidth=44;x.lineCap='round';x.beginPath();x.moveTo(...ult);x.lineTo(p[0]+.1,p[1]);x.stroke();ult=p};
+ cv.onpointerdown=e=>{ativo=true;cv.setPointerCapture(e.pointerId);ult=pos(e);risca(ult)};
+ cv.onpointermove=e=>{if(ativo)risca(pos(e))};
+ cv.onpointerup=cv.onpointercancel=()=>{ativo=false;const d=x.getImageData(0,0,cv.width,cv.height).data;let v=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]<20)v++}if(v/t>.45)abrir()};
+}
+function abrir(){const c=$('#tela');c.style.opacity=0;c.style.pointerEvents='none';$('#seguir').hidden=false;$('#revelar').hidden=true}
+$('#revelar').onclick=abrir;
+
+const provocas=['Ops, o botão escapou.','Tem certeza? Pensa com carinho.','Esse botão tá com defeito...','Olha o Sim, tão bonito ali.','O Não cansou e virou Sim.'];
+let fugas=0;
+function foge(){
+ const b=$('#nao');
+ if(fugas>=5)return;
+ $('#provoca').textContent=provocas[fugas++];
+ $('#sim').style.padding=`${14+fugas*3}px ${26+fugas*5}px`;
+ if(fugas<5)b.style.transform=`translate(${(fugas%2?-1:1)*(30+Math.random()*50)}px,${(fugas%3-1)*45}px)`;
+ else{b.style.transform='';b.textContent='Tá bom, sim';b.className=''}
+}
+$('#nao').onclick=()=>{if(fugas<5||$('#nao').textContent==='Não')foge();else aceitar()};
+$('#nao').onpointerenter=e=>{if(e.pointerType==='mouse'&&fugas<4)foge()};
+$('#sim').onclick=aceitar;
+function aceitar(){
+ ir(5);
+ if(!calmo)for(let i=0;i<40;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 32 29');s.setAttribute('class','chuva');s.innerHTML='<use href="#cor"/>';s.style.left=Math.random()*95+'%';s.style.animationDuration=2+Math.random()*2.5+'s';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),6000)}
+}
+botoes($('#planos'),['Jantar gostoso','Hambúrguer e batata','Açaí ou sorvete','Me surpreenda'],p=>{
+ $('#plano').textContent=p;
+ const m=`Sim, aceito! Domingo (29/11), depois do culto. Plano escolhido: ${p}.`;
+ $('#msg').textContent=m;$('#zap').href='https://wa.me/?text='+encodeURIComponent(m);ir(6)});
+$('#copiar').onclick=()=>{const ok=()=>$('#copiar').textContent='Copiado';const falha=()=>{getSelection().selectAllChildren($('#msg'));$('#copiar').textContent='Selecionado, é só copiar'};navigator.clipboard?navigator.clipboard.writeText($('#msg').textContent).then(ok,falha):falha()};
+</script>
+</body>
+</html>
